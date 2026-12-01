@@ -14,6 +14,9 @@ function segmentClear(a, b, obstacles) {
   });
 }
 
+
+//v1
+
 function ports(rect, padding) {
   const x = (rect.left + rect.right) / 2;
   const y = (rect.top + rect.bottom) / 2;
