@@ -57,19 +57,22 @@ npm test
 
 The test command checks the factory engine and frontend scheduling, routing, and road logic.
 
-## Using the simulation
+## Follow an order
 
-- **Factory map** shows the agents, production resources, customer visits, trucks, and active messages.
-- **Place customer order** creates a new customer visit and order.
-- **Advance 1 hour** moves the simulation forward one simulated hour.
-- **Run simulation** starts automatic time progression.
-- **Next step (+15 min)** advances the simulation by 15 minutes for detailed inspection.
-- **Reset** restores the initial factory state.
-- **Order calendar** displays production and delivery reservations.
-- **MAS demonstrations** provides scenarios such as shortages, outages, road disruption, urgent orders, and worker absence.
-- **Agent messages** shows the communication log and recorded decisions.
+The factory starts paused at hour 0 with three orders. To follow the sports jersey order from production to delivery, use these views in sequence.
 
-Simulation state is stored in memory and shared across browser tabs. Restarting or resetting the server resets the world.
+1. On the **Factory map**, select **Sports jerseys** (`ORD-102`) under **Customer orders** to inspect the order. Its urgent priority puts it ahead of the high- and normal-priority orders when agents reserve capacity.
+2. Select **Close profile**, then open **Order calendar** to see when cutting, sewing, and finishing are scheduled. The calendar also shows truck dispatch, arrival at Sports Retail, and return to the depot.
+3. Select **Advance 1 hour** to move through the schedule, or **Run simulation** for automatic progression. On the map, **Next step (+15 min)** lets you follow a truck in smaller increments.
+4. Open **Agent messages** to review the decisions behind the schedule. Use **Previous** and **Next** to inspect individual messages.
+
+To add your own order, select **Place customer order**, enter the quantity, destination, priority, and due hour, then select **Send customer to reception**. Advance time until the visitor reaches reception and submits the order. For a stream of new orders, enable **Random customer arrivals** on the map.
+
+## See how agents handle an outage
+
+Each scenario under **MAS demonstrations** resets the shared factory before applying its change. Select **Production line outage** to pause sewing line A. In **Order calendar**, enable **Previous production plan** to compare the original reservations with the work reassigned to sewing line B. Return to **MAS demonstrations** to inspect the shared capacity notice board.
+
+All browser tabs connected to the same server share one in-memory factory. **Reset** or a server restart restores the three starting orders.
 
 ## Project structure
 
