@@ -3,7 +3,11 @@ import { readFile } from 'node:fs/promises';
 import { Factory } from './engine.js';
 const factory = new Factory();
 const clients = new Set();
-function broadcast() { for (const client of clients) client.write(`data: ${JSON.stringify(factory.state())}\n\n`); }
+function broadcast(snapshot) {
+  if (!clients.size) return;
+  const event = `data: ${snapshot ?? JSON.stringify(factory.state())}\n\n`;
+  for (const client of clients) client.write(event);
+}
 setInterval(() => { if (factory.running) { factory.step(); broadcast(); } }, 1200);
 const assets = { '/':['index.html','text/html'], '/app.js':['app.js','text/javascript'], '/routing.js':['routing.js','text/javascript'], '/roads.js':['roads.js','text/javascript'], '/style.css':['style.css','text/css'], '/assets/network-atlas.png':['assets/network-atlas.png','image/png'], '/assets/customer-visitor.png':['assets/customer-visitor.png','image/png'] };
 const server = http.createServer(async (req,res) => {
@@ -40,7 +44,10 @@ const server = http.createServer(async (req,res) => {
         case 'order': factory.addOrder(action.order); break;
         default: throw new Error('Unknown action');
       }
-      broadcast(); res.writeHead(200, {'Content-Type':'application/json'}); res.end(JSON.stringify(factory.state()));
+      const snapshot = JSON.stringify(factory.state());
+      broadcast(snapshot);
+      res.writeHead(200, {'Content-Type':'application/json'});
+      res.end(snapshot);
     } catch(error) { res.writeHead(400, {'Content-Type':'application/json'}); res.end(JSON.stringify({error:error.message})); }
     return;
   }
