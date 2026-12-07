@@ -12,7 +12,17 @@ const detail = document.createElement('div');
 detail.id = 'behaviour-detail';
 detail.className = 'behaviour-detail';
 detail.hidden = true;
-detail.innerHTML = '<div class="demo-heading"><div><span class="tag">Isolated teaching scenario</span><h3 id="demo-title" tabindex="-1"></h3><p id="demo-definition"></p></div><button id="demo-exit">Return to factory</button></div><p class="demo-note">Demo actions do not change factory orders or resources. If the shared factory is running, it continues in the background.</p><div class="demo-controls"><button id="demo-play" class="primary">Play scenario</button><button id="demo-next">Next step</button><button id="demo-restart">Replay from start</button><span id="demo-progress"></span></div><div id="demo-explanation" aria-live="polite" aria-atomic="true"></div>';
+detail.innerHTML = `<div class="demo-toolbar">
+  <button id="demo-exit">? Back to behaviours</button>
+  <h3 id="demo-title" tabindex="-1"></h3>
+  <div class="demo-controls"><button id="demo-play" class="primary">Play scenario</button>
+  <button id="demo-next">Next step</button><button id="demo-restart">Replay from start</button>
+  <span id="demo-progress"></span></div></div>`;
+const notes = document.createElement('div');
+notes.className = 'demo-notes';
+notes.hidden = true;
+notes.innerHTML = '<p id="demo-definition"></p><div id="demo-explanation" aria-live="polite" aria-atomic="true"></div>';
+$('map-scroll').after(notes);
 catalog.after(detail);
 const layer = document.createElement('div');
 layer.id = 'behaviour-layer';
@@ -65,9 +75,11 @@ function open(id, button) {
   history.replaceState(null, '', '#demo=' + id);
   view.classList.add('demo-mode');
   map.classList.add('demo-map');
-  detail.hidden = layer.hidden = false;
+  catalog.hidden = true;
+  notes.hidden = detail.hidden = layer.hidden = false;
   catalog.querySelectorAll('[data-demo]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.demo === id)));
   render();
+  if (!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) play();
   $('demo-title').focus({ preventScroll:true });
   detail.scrollIntoView({ block:'start', behavior:'instant' });
 }
@@ -78,10 +90,11 @@ function close() {
   savedInert.clear();
   history.replaceState(null, '', location.pathname + location.search);
   view.classList.remove('demo-mode'); map.classList.remove('demo-map');
-  detail.hidden = layer.hidden = true;
+  catalog.hidden = false;
+  notes.hidden = detail.hidden = layer.hidden = true;
   layer.innerHTML = '';
   catalog.querySelectorAll('[data-demo]').forEach(b => b.setAttribute('aria-pressed','false'));
-  trigger?.focus({ preventScroll:true });
+  trigger?.focus();
 }
 catalog.addEventListener('click', event => {
   const button = event.target.closest('[data-demo]');
@@ -91,11 +104,14 @@ $('demo-next').onclick = () => { pause(); next(); };
 $('demo-restart').onclick = () => { pause(); index=0; render(); };
 $('demo-play').onclick = () => {
   if (timer) return pause();
+  play();
+};
+function play() {
   layer.classList.add('demo-playing');
   $('demo-play').textContent = 'Pause scenario';
   $('demo-play').setAttribute('aria-pressed','true');
   timer = setInterval(next, 4500);
-};
+}
 $('demo-exit').onclick = close;
 document.addEventListener('keydown', event => { if (event.key === 'Escape' && active) close(); });
 document.addEventListener('click', event => {

@@ -60,7 +60,7 @@ test('demo controls switch, advance, replay, pause, exit and never call the fact
   for (const button of buttons) {
     catalog.click({target:{closest:()=>button}});
     assert.equal(element('demo-title').textContent,scenarios.find(s=>s.id===button.dataset.demo).name);
-    element('demo-play').onclick();
+    assert.equal(catalog.hidden,true);
     assert.equal(timers.size,1);
     for (let i=0;i<3;i++) [...timers.values()][0]();
     assert.equal(timers.size,0);
@@ -75,7 +75,8 @@ test('demo controls switch, advance, replay, pause, exit and never call the fact
   let blocked=false;
   listeners.get('click')({target:{closest:selector=>selector.includes('data-action')?{}:null},preventDefault(){},stopImmediatePropagation(){blocked=true;}});
   assert.equal(blocked,true);
-  listeners.get('keydown')({key:'Escape'});
+  element('demo-exit').onclick();
+  assert.equal(catalog.hidden,false);
   assert.equal(timers.size,0);
   assert.equal(element('factory-map').classList.contains('demo-map'),false);
 });
