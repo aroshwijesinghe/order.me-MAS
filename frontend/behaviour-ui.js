@@ -13,7 +13,7 @@ detail.id = 'behaviour-detail';
 detail.className = 'behaviour-detail';
 detail.hidden = true;
 detail.innerHTML = `<div class="demo-toolbar">
-  <button id="demo-exit">? Back to behaviours</button>
+  <button id="demo-exit">&larr; Back to behaviours</button>
   <h3 id="demo-title" tabindex="-1"></h3>
   <div class="demo-controls"><button id="demo-play" class="primary">Play scenario</button>
   <button id="demo-next">Next step</button><button id="demo-restart">Replay from start</button>
@@ -49,7 +49,7 @@ function render() {
   layer.innerHTML = '<svg viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="demo-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#24634b"/></marker></defs>' + frame.links.map(([from,to]) => {
     const path = routeMessage(bounds.find(b=>b.id===from),bounds.find(b=>b.id===to),bounds,1000,600);
     return '<polyline points="' + path.map(p=>p.x+','+p.y).join(' ') + '" marker-end="url(#demo-arrow)"/>';
-  }).join('') + '</svg>' + visible.map(([id,name,x,y,art]) => '<div class="demo-node ' + (involved.has(id) ? 'demo-active' : '') + (['Disconnected','Unavailable'].includes(frame.statuses[id]) ? ' demo-offline' : '') + '" style="left:' + x + '%;top:' + y + '%"><span class="network-art" style="background-position:' + (art % 4 * 100 / 3) + '% ' + (Math.floor(art / 4) * 50) + '%" aria-hidden="true"></span><strong>' + name + '</strong><small>' + frame.statuses[id] + '</small></div>').join('') + '<div class="demo-map-caption"><strong>' + active.name + ' · Step ' + (index+1) + '</strong><span>Highlighted agents and arrows show this step’s interactions.</span></div>';
+  }).join('') + '</svg>' + visible.map(([id,name,x,y,art]) => '<div class="demo-node ' + (involved.has(id) ? 'demo-active' : '') + (['Disconnected','Unavailable'].includes(frame.statuses[id]) ? ' demo-offline' : '') + '" style="left:' + x + '%;top:' + y + '%"><span class="network-art" style="background-position:' + (art % 4 * 100 / 3) + '% ' + (Math.floor(art / 4) * 50) + '%" aria-hidden="true"></span><strong>' + name + '</strong><small>' + frame.statuses[id] + '</small></div>').join('') + '<div class="demo-map-caption"><strong>' + active.name + ' · Step ' + (index+1) + '</strong><span>' + frame.detail + '</span></div>';
   $('demo-title').textContent = active.name;
   $('demo-definition').textContent = active.definition;
   $('demo-progress').textContent = 'Step ' + (index+1) + ' of ' + active.steps.length + (index === active.steps.length-1 ? ' · Complete' : '');
