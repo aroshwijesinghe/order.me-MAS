@@ -278,3 +278,11 @@ body:has(.demo-mode) .controlbar,body:has(.demo-mode) #new-order{opacity:.45}
 #behaviour-layer.demo-playing polyline{animation:demo-message 1.5s linear infinite}
 @media(max-width:700px){.behaviour-catalog fieldset>div{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){#behaviour-layer polyline{animation:none!important}}
+#view-map.demo-mode>.demo-notes:not([hidden]){display:block;margin:12px 22px}
+#view-map.demo-mode>.panel-head:first-child{display:none}
+.behaviour-detail{padding:8px 0;margin-bottom:8px;border:0}
+.demo-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.demo-toolbar h3,.demo-toolbar .demo-controls{margin:0}
+.demo-toolbar .demo-controls{margin-left:auto}
+.demo-map-caption{background:#f8faf5;padding:8px 12px;border-radius:6px}
+#view-map.demo-mode>.demo-notes:not([hidden]):not(.behaviour-catalog):not(.behaviour-detail):not(#map-scroll){display:block}

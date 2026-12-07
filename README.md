@@ -74,7 +74,7 @@ To add your own order, select **Place customer order**, enter the quantity, dest
 
 Under **Live network**, select a button in **Explore MAS behaviours**. The buttons are grouped into communication and teamwork, agent structure and execution, and adaptive and emergent behaviour. Each opens a separate scripted teaching scenario with its definition, step explanation, highlighted agents, message arrows, and changing agent statuses.
 
-Use **Play scenario**, **Next step**, or **Replay from start** to follow the example. **Return to factory** or Escape closes it; changing views also exits. Demonstrations never call the factory action API or change its orders and resources. A running shared factory continues in the background. These examples illustrate the concepts; their outcomes are scripted rather than calculated by the production engine.
+Use **Play scenario**, **Next step**, or **Replay from start** to follow the example. **Back to behaviours** or Escape closes it; changing views also exits. Demonstrations never call the factory action API or change its orders and resources. A running shared factory continues in the background. These examples illustrate the concepts; their outcomes are scripted rather than calculated by the production engine.
 
 Direct links are supported, for example `http://localhost:3000/#demo=negotiation`.
 
