@@ -45,8 +45,8 @@ export const scenarios = [
     step('H4: both finish','Two 2-hour tasks finish in 2 hours elapsed, versus 4 hours sequentially in this example.', [['A','Logistics'],['B','Logistics']], {A:'H4 · 50/50 complete',B:'H4 · 50/50 complete',Logistics:'100 ready · 2 hours elapsed'})
   ]},
   { id:'cooperation', group:0, name:'Cooperation or competition', definition:'Agents may pursue a shared goal or compete to achieve their individual goals.', steps:[
-    step('Compete for a contract','A and B each want the same production contract.', [['Coordinator','A'],['Coordinator','B']], {A:'Seeking contract',B:'Seeking contract'}),
-    step('Submit competing bids','A offers 60 garments for 600 units; B offers 40 for 360 units.', [['A','Coordinator'],['B','Coordinator']], {A:'Bid: 60 for 600',B:'Bid: 40 for 360'}),
+    step('Compete for a contract','The customer will award one contract for 100 garments. A and B each want to win it.', [['Coordinator','A'],['Coordinator','B']], {A:'Seeking contract',B:'Seeking contract'}),
+    step('Submit competing bids','A bids 600 for a batch of 60 and B bids 360 for a batch of 40. Both bids fall short of the required quantity.', [['A','Coordinator'],['B','Coordinator']], {A:'Bid: 60 for 600',B:'Bid: 40 for 360'}),
     step('Find a shared opportunity','Neither can fulfil 100 alone. They agree to split the order.', [['A','B'],['B','A']], {A:'Cooperate: take 60',B:'Cooperate: take 40'}),
     step('Deliver the common goal','Combined capacity fulfils the customer order while each line receives work.', [['A','Customer'],['B','Customer']], {Customer:'100 garments fulfilled',A:'60 supplied',B:'40 supplied'})
   ]},
@@ -68,17 +68,17 @@ export const scenarios = [
     step('Peers discover one another','B advertises availability; dispatch reads the board and contacts B directly.', [['B','Board'],['Board','Logistics'],['Logistics','B']], {B:'Available to partner',Logistics:'New partner discovered'}),
     step('A new relationship forms','B and dispatch agree directly, without a manager assigning the partnership.', [['B','Logistics']], {B:'Partnered with dispatch',Logistics:'A → dispatch replaced by B → dispatch'})
   ]},
-  { id:'emergence', group:2, name:'Emergent behaviour', definition:'Interactions produce a collective capability that no individual agent possesses.', steps:[
-    step('Individual limits','The customer needs 100 garments. A can supply 60 and B can supply 40; neither can fulfil the order.', [['Customer','A'],['Customer','B']], {A:'Capacity 60 < 100',B:'Capacity 40 < 100',Customer:'No single supplier can fulfil'}),
-    step('Exchange partial capabilities','The agents discover complementary spare capacity through the board.', [['A','Board'],['B','Board']], {Board:'Complementary capacity: 60 + 40'}),
-    step('Form a joint commitment','A and B agree to share the order and consolidate the output.', [['A','B'],['B','Logistics']], {A:'Joint commitment: 60',B:'Joint commitment: 40',Logistics:'Consolidate both batches'}),
-    step('A collective capability emerges','The network can now fulfil a 100-garment order, although neither sewing agent can do so alone. This scripted example illustrates emergence.', [['Logistics','Customer']], {Customer:'100-garment service available',Board:'Network capability exceeds each line'})
+  { id:'emergence', group:2, name:'Emergent behaviour', definition:'Local decisions can produce a pattern across the network that no individual agent planned.', steps:[
+    step('Each order follows one local rule','Six orders arrive together. Each reads the posted queues and chooses the shorter line. A tie goes to A. The board refreshes once per minute.', [['A','Board'],['B','Board']], {A:'0 orders waiting',B:'0 orders waiting',Board:'Posted queues: A 0 | B 0'}),
+    step('A queue forms at A','All six read the same 0?0 snapshot before it refreshes, so all choose A. A completes one order before the next update.', [['Board','Customer'],['Customer','A']], {A:'5 waiting after serving 1',B:'0 waiting',Board:'Posted queues: A 5 | B 0'}),
+    step('The next wave swings to B','Six more orders see B empty and all choose it. During that minute each line finishes one order.', [['Board','Customer'],['Customer','B']], {A:'4 waiting',B:'5 waiting',Board:'Posted queues: A 4 | B 5'}),
+    step('The crowd swings back','The next six choose A together. Each order only tried to shorten its own wait, yet the whole factory shows alternating waves of congestion.', [['Board','Customer'],['Customer','A']], {A:'10 waiting before service',B:'5 waiting',Board:'Arrival waves: A, then B, then A'})
   ]},
   { id:'butterfly', group:2, name:'Butterfly effect', definition:'A small local change can cascade into a much larger consequence elsewhere in the network.', steps:[
-    step('Baseline: a narrow pickup window','Fabric normally arrives H1.00 and the order just meets the H4 truck departure.', [['Stores','A'],['A','Logistics']], {Stores:'Baseline arrival H1.00',Logistics:'Pickup cutoff H4.00',Customer:'Baseline delivery H5'}),
-    step('Small local disturbance','Fabric arrives 15 minutes late, shifting production completion to H4.25.', [['Stores','A']], {Stores:'Arrival H1.25 (+15 min)',A:'Completion H4.25'}),
-    step('A threshold amplifies the delay','The order misses the H4 departure. The next available truck leaves at H12.', [['A','Logistics']], {Logistics:'H4 missed → next truck H12'}),
-    step('A distant consequence','Delivery shifts from H5 to H13: a 15-minute material delay becomes an 8-hour customer delay. This illustrates a cascade, not a proof of mathematical chaos.', [['Logistics','Customer']], {Customer:'H13 · 8 hours late',Board:'15 min local → 8 hours downstream'})
+    step('Two nearly identical mornings','At 08:00 the last express slot goes to the first batch marked ready. With an intact needle, A finishes 200 school jerseys at 07:59 and B finishes 20 samples at 08:00.', [['A','Logistics'],['B','Logistics']], {A:'Baseline: jerseys 07:59',B:'Samples 08:00',Logistics:'Baseline: jerseys go express',Customer:'Baseline: jerseys today'}),
+    step('Change one needle','Run the same morning again. A spends two minutes replacing a bent needle. B works exactly as before.', [['A','Board'],['B','Board']], {A:'Jerseys ready 08:01',B:'Samples ready 08:00',Board:'First ready: B instead of A'}),
+    step('The booking flips','At 08:00 dispatch awards the only express slot to B. When A reports ready one minute later, its jerseys go on the next morning manifest.', [['B','Logistics'],['A','Logistics']], {Logistics:'Today: samples | Tomorrow: jerseys',A:'200 jerseys held overnight',B:'20 samples sent today'}),
+    step('At the school that afternoon','In the first run, 200 jerseys arrive before the tournament. In the second, the same 200 players start without them. Two minutes at one sewing machine changed which customer got the express delivery.', [['Logistics','Customer']], {Customer:'Tournament starts: 0 of 200 jerseys',Board:'Intact needle: 200 | Bent needle: 0'})
   ]}
 ];
 
