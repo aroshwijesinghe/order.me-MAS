@@ -10,6 +10,8 @@ function broadcast(snapshot) {
 }
 setInterval(() => { if (factory.running) { factory.step(); broadcast(); } }, 1200);
 const assets = { '/':['index.html','text/html'], '/app.js':['app.js','text/javascript'], '/routing.js':['routing.js','text/javascript'], '/roads.js':['roads.js','text/javascript'], '/style.css':['style.css','text/css'], '/assets/network-atlas.png':['assets/network-atlas.png','image/png'], '/assets/customer-visitor.png':['assets/customer-visitor.png','image/png'] };
+assets['/behaviours.js'] = ['behaviours.js', 'text/javascript'];
+assets['/behaviour-ui.js'] = ['behaviour-ui.js', 'text/javascript'];
 const server = http.createServer(async (req,res) => {
   const pathname = new URL(req.url, 'http://localhost').pathname;
   if (req.method === 'GET' && pathname === '/events') {

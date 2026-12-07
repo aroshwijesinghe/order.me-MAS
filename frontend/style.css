@@ -236,3 +236,45 @@ input,select{display:block;width:100%;padding:10px;border:1px solid #c7d6cb;bord
 .planning-queue .priority-2 { border-color: #8c83bc; background: #f0ebfa; color: #68538d; }
 
 .customer-marker.speaking { outline: 2px solid var(--communication-color); border-radius: 8px; background: #ffffffe6; }
+
+/* Isolated MAS teaching mode, using the existing map and illustration atlas. */
+.behaviour-catalog,.behaviour-detail{margin:0 22px 20px;padding:20px 0;border-top:1px solid #d7e2d4}
+.behaviour-catalog h3,.behaviour-detail h3{margin:0 0 8px;font-size:20px}
+.behaviour-catalog p,.behaviour-detail p{font-size:14px;line-height:1.6}
+.behaviour-catalog fieldset{border:0;padding:12px 0 0;margin:0;min-width:0}
+.behaviour-catalog legend{font-size:13px;font-weight:600;padding:12px 0 0;color:#496454}
+.behaviour-catalog fieldset>div,.demo-controls{display:flex;flex-wrap:wrap;gap:8px}
+.behaviour-catalog button,.demo-controls button,#demo-exit{min-height:44px;transition:transform .15s,background .15s}
+.behaviour-catalog button:hover,.demo-controls button:hover,#demo-exit:hover{transform:translateY(-1px)}
+.behaviour-catalog button:active,.demo-controls button:active{transform:translateY(1px)}
+.behaviour-catalog button[aria-pressed=true]{background:#285d49;color:#fff;border-color:#285d49}
+.behaviour-catalog button:focus-visible,.behaviour-detail button:focus-visible{outline:3px solid #b17823;outline-offset:3px}
+.demo-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+.demo-heading .tag{display:inline-block;margin-bottom:12px}
+#demo-exit{flex-shrink:0}.demo-note{color:#496454}.demo-controls{align-items:center;margin:16px 0}
+#demo-progress{font-size:13px}#demo-explanation{border-left:3px solid #285d49;padding:12px 16px;background:#f1f6ed;min-height:150px}
+.demo-messages{display:flex;flex-wrap:wrap;gap:8px 24px;padding-left:18px;font-size:13px;line-height:1.6;margin-bottom:0}
+#view-map.demo-mode>.traffic-controls,#view-map.demo-mode>.map-key,#view-map.demo-mode>.map-replay,#view-map.demo-mode>#live-message{display:none}
+#factory-map.demo-map{min-width:0;min-height:650px;aspect-ratio:auto;height:650px}
+#factory-map.demo-map>:not(#behaviour-layer){visibility:hidden;pointer-events:none}
+#behaviour-layer{position:absolute;inset:0;z-index:15}
+#behaviour-layer[hidden]{display:none}
+#behaviour-layer svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#behaviour-layer line{stroke:#24634b;stroke-width:3;stroke-dasharray:9 5}
+#behaviour-layer.demo-playing line{animation:demo-message 1.5s linear infinite}
+@keyframes demo-message{to{stroke-dashoffset:-42}}
+.demo-node{position:absolute;transform:translate(-50%,-50%);width:142px;min-height:130px;padding:8px;text-align:center;background:#f8faf5;border:1px solid #bbcdb7;border-radius:9px;opacity:.65}
+.demo-node .network-art{display:block;margin:auto;width:68px;height:68px}
+.demo-node strong,.demo-node small{display:block}.demo-node strong{font-size:13px}.demo-node small{font-size:12px;line-height:1.4;margin-top:5px;color:#34533e}
+.demo-node.demo-active{opacity:1;border:2px solid #28674c;background:#fff;box-shadow:0 0 0 4px #28674c18}
+.demo-node.demo-offline{border-style:dashed;background:#fff1e5}
+.demo-map-caption{position:absolute;bottom:20px;left:20px;right:20px;display:flex;gap:8px;flex-direction:column;font-size:13px;color:#34533e}
+body:has(.demo-mode) .controlbar,body:has(.demo-mode) #new-order{opacity:.45}
+@media(max-width:700px){.behaviour-catalog,.behaviour-detail{margin-left:12px;margin-right:12px}.demo-heading{flex-direction:column}.behaviour-catalog fieldset>div{display:grid;grid-template-columns:1fr 1fr}.behaviour-catalog button{font-size:12px;text-align:left;padding:8px}#factory-map.demo-map{min-width:730px;height:650px}.demo-controls button{flex:1}#demo-progress{width:100%}.demo-messages{display:block}.demo-note{max-width:100%}}
+@media(prefers-reduced-motion:reduce){#behaviour-layer line{animation:none!important}.behaviour-catalog button,.demo-controls button{transform:none!important}}
+#view-map.demo-mode>:not(.behaviour-catalog):not(.behaviour-detail):not(#map-scroll):not(:first-child){display:none}
+.behaviour-catalog h3,.behaviour-detail h3{font-size:15.2px}
+#behaviour-layer polyline{fill:none;stroke:#24634b;stroke-width:3;stroke-dasharray:9 5}
+#behaviour-layer.demo-playing polyline{animation:demo-message 1.5s linear infinite}
+@media(max-width:700px){.behaviour-catalog fieldset>div{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){#behaviour-layer polyline{animation:none!important}}

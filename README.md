@@ -70,6 +70,16 @@ To add your own order, select **Place customer order**, enter the quantity, dest
 
 ## See how agents handle an outage
 
+### Explore the 13 MAS behaviours on the map
+
+Under **Live network**, select a button in **Explore MAS behaviours**. The buttons are grouped into communication and teamwork, agent structure and execution, and adaptive and emergent behaviour. Each opens a separate scripted teaching scenario with its definition, step explanation, highlighted agents, message arrows, and changing agent statuses.
+
+Use **Play scenario**, **Next step**, or **Replay from start** to follow the example. **Return to factory** or Escape closes it; changing views also exits. Demonstrations never call the factory action API or change its orders and resources. A running shared factory continues in the background. These examples illustrate the concepts; their outcomes are scripted rather than calculated by the production engine.
+
+Direct links are supported, for example `http://localhost:3000/#demo=negotiation`.
+
+### Change the shared factory environment
+
 Each scenario under **MAS demonstrations** resets the shared factory before applying its change. Select **Production line outage** to pause sewing line A. In **Order calendar**, enable **Previous production plan** to compare the original reservations with the work reassigned to sewing line B. Return to **MAS demonstrations** to inspect the shared capacity notice board.
 
 All browser tabs connected to the same server share one in-memory factory. **Reset** or a server restart restores the three starting orders.
