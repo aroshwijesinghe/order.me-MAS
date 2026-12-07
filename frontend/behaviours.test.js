@@ -28,7 +28,7 @@ test('joining is isolated, parallel work advances together and cascade retains t
   const parallel = frameAt(find('parallel'),2);
   assert.match(parallel.statuses.A,/H3 · 25/);
   assert.match(parallel.statuses.B,/H3 · 25/);
-  assert.match(frameAt(find('butterfly'),3).statuses.Customer,/8 hours late/);
+  assert.match(frameAt(find('butterfly'),3).statuses.Customer,/0 of 200 jerseys/);
 });
 
 test('demo controls switch, advance, replay, pause, exit and never call the factory API', async () => {
