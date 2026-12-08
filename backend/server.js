@@ -9,7 +9,7 @@ function broadcast(snapshot) {
   for (const client of clients) client.write(event);
 }
 setInterval(() => { if (factory.running) { factory.step(); broadcast(); } }, 1200);
-const assets = { '/':['index.html','text/html'], '/app.js':['app.js','text/javascript'], '/routing.js':['routing.js','text/javascript'], '/roads.js':['roads.js','text/javascript'], '/style.css':['style.css','text/css'], '/assets/network-atlas.png':['assets/network-atlas.png','image/png'], '/assets/customer-visitor.png':['assets/customer-visitor.png','image/png'] };
+const assets = { '/':['index.html','text/html'], '/app.js':['app.js','text/javascript'], '/routing.js':['routing.js','text/javascript'], '/roads.js':['roads.js','text/javascript'], '/style.css':['style.css','text/css'], '/assets/network-atlas.png':['assets/network-atlas.png','image/png'], '/assets/customer-visitor.png':['assets/customer-visitor.png','image/png'], '/assets/atmosphere.svg':['assets/atmosphere.svg','image/svg+xml'], '/assets/atmosphere-bg.jpg':['assets/atmosphere-bg.jpg','image/jpeg'] };
 assets['/behaviours.js'] = ['behaviours.js', 'text/javascript'];
 assets['/behaviour-ui.js'] = ['behaviour-ui.js', 'text/javascript'];
 const server = http.createServer(async (req,res) => {

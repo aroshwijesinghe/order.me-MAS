@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="glowA" cx="16%" cy="20%" r="46%">
+      <stop offset="0%" stop-color="#3ecfad" stop-opacity=".78"/>
+      <stop offset="50%" stop-color="#2a9f86" stop-opacity=".28"/>
+      <stop offset="100%" stop-color="#2a9f86" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="86%" cy="14%" r="40%">
+      <stop offset="0%" stop-color="#f0b45a" stop-opacity=".62"/>
+      <stop offset="55%" stop-color="#d48a3a" stop-opacity=".2"/>
+      <stop offset="100%" stop-color="#d48a3a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowC" cx="72%" cy="82%" r="48%">
+      <stop offset="0%" stop-color="#4f9fd8" stop-opacity=".55"/>
+      <stop offset="100%" stop-color="#4f9fd8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="veil" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4f9b8c"/>
+      <stop offset="45%" stop-color="#468ea0"/>
+      <stop offset="100%" stop-color="#4f78a0"/>
+    </linearGradient>
+    <pattern id="grain" width="120" height="120" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="14" r="1" fill="#0d2a24" opacity=".05"/>
+      <circle cx="42" cy="38" r="1.1" fill="#0d2a24" opacity=".04"/>
+      <circle cx="78" cy="22" r="0.9" fill="#0d2a24" opacity=".055"/>
+      <circle cx="104" cy="66" r="1" fill="#0d2a24" opacity=".04"/>
+      <circle cx="26" cy="88" r="1.2" fill="#0d2a24" opacity=".045"/>
+      <circle cx="96" cy="102" r="0.8" fill="#0d2a24" opacity=".05"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#veil)"/>
+  <rect width="1600" height="1000" fill="url(#glowA)"/>
+  <rect width="1600" height="1000" fill="url(#glowB)"/>
+  <rect width="1600" height="1000" fill="url(#glowC)"/>
+  <ellipse cx="240" cy="620" rx="300" ry="180" fill="#2f8f7a" opacity=".32"/>
+  <ellipse cx="1180" cy="540" rx="360" ry="210" fill="#3d7aaa" opacity=".28"/>
+  <path d="M-40 760 C220 680 380 820 640 740 C900 660 1120 780 1660 690 L1660 1040 L-40 1040 Z" fill="#2f6f78" opacity=".28"/>
+  <rect width="1600" height="1000" fill="url(#grain)"/>
+</svg>
